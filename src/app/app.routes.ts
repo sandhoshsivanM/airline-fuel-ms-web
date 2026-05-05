@@ -8,7 +8,8 @@ export const routes: Routes = [
     canActivate: [authGuard],
     loadComponent: () => import('./layout/shell').then(m => m.Shell),
     children: [
-      { path: '', pathMatch: 'full', redirectTo: 'airlines' },
+      { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
+      { path: 'dashboard',    loadComponent: () => import('./pages/dashboard/dashboard').then(m => m.DashboardPage) },
       { path: 'airlines',     loadComponent: () => import('./pages/airlines/airlines').then(m => m.AirlinesPage) },
       { path: 'providers',    loadComponent: () => import('./pages/providers/providers').then(m => m.ProvidersPage) },
       { path: 'transactions', loadComponent: () => import('./pages/transactions/transactions').then(m => m.TransactionsPage) },

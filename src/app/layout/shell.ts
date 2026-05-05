@@ -47,6 +47,7 @@ export class Shell {
   private router = inject(Router);
 
   protected links = [
+    { path: '/dashboard',    label: 'Dashboard',           icon: '📊' },
     { path: '/airlines',     label: 'Airlines / Aircraft', icon: '🛩' },
     { path: '/providers',    label: 'Fuel Providers',      icon: '⛽' },
     { path: '/transactions', label: 'Fuel Transactions',   icon: '🧾' },
