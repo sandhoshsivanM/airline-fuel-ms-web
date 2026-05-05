@@ -1,0 +1,34 @@
+# Render Blueprint — Static Site for the Angular frontend.
+# Connects to the live API at https://airlinefuel-api.onrender.com
+# (configured at build time via src/environments/environment.prod.ts + angular.json fileReplacements).
+#
+# Deploy: Render → New + → Blueprint → pick this repo → Apply.
+# Docs: https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: airlinefuel-web
+    runtime: static
+    plan: free
+    region: singapore
+    autoDeploy: true
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist/AirlineFuelMS.Web/browser
+    pullRequestPreviewsEnabled: false
+
+    # SPA fallback — every unknown route serves index.html so Angular's router can take over.
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
