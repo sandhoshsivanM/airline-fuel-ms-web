@@ -52,6 +52,7 @@ export class Shell {
     { path: '/providers',    label: 'Fuel Providers',      icon: '⛽' },
     { path: '/transactions', label: 'Fuel Transactions',   icon: '🧾' },
     { path: '/invoices',     label: 'Invoices',            icon: '💵' },
+    { path: '/sql',          label: 'SQL Console',         icon: '🗄️' },
   ];
 
   logout() { this.auth.logout(); this.router.navigate(['/login']); }

@@ -14,6 +14,7 @@ export const routes: Routes = [
       { path: 'providers',    loadComponent: () => import('./pages/providers/providers').then(m => m.ProvidersPage) },
       { path: 'transactions', loadComponent: () => import('./pages/transactions/transactions').then(m => m.TransactionsPage) },
       { path: 'invoices',     loadComponent: () => import('./pages/invoices/invoices').then(m => m.InvoicesPage) },
+      { path: 'sql',          loadComponent: () => import('./pages/sql-console/sql-console').then(m => m.SqlConsolePage) },
     ],
   },
   { path: '**', redirectTo: '' },
