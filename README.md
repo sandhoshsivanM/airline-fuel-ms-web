@@ -1,59 +1,51 @@
-# AirlineFuelMSWeb
+# Airline Fuel Management System — Web
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.9.
+Angular single-page application for the Airline Fuel Management System. Consumes the
+[`airline-fuel-ms-api`](https://github.com/sandhoshsivanM/airline-fuel-ms-api) backend
+(ASP.NET Core 10 + EF Core).
 
-## Development server
+## Stack
 
-To start a local development server, run:
+| Layer | Technology |
+| --- | --- |
+| Framework | Angular (standalone components, TypeScript) |
+| Styling | Tailwind CSS, PostCSS |
+| Tooling | Angular CLI, Prettier, EditorConfig |
+| Deployment | Render (static site — see `render.yaml`) |
 
-```bash
-ng serve
-```
+## Running locally
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+**Prerequisites:** Node.js 20+ and npm.
 
 ```bash
-ng generate --help
+npm install
+npm start          # dev server on http://localhost:4200
 ```
 
-## Building
+The app expects the API to be reachable. Start
+[`airline-fuel-ms-api`](https://github.com/sandhoshsivanM/airline-fuel-ms-api) first, then
+point the frontend at it via the environment configuration in `src/`.
 
-To build the project run:
+## Build
 
 ```bash
-ng build
+npm run build      # production bundle into dist/
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Deployment
 
-## Running unit tests
+`render.yaml` configures this as a Render static site. Pushing to the default branch
+triggers a build and deploy.
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Project structure
 
-```bash
-ng test
+```
+src/                 application source
+public/              static assets
+render.yaml          Render deployment config
+tailwind.config.js   Tailwind theme
 ```
 
-## Running end-to-end tests
+## Related
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- **API:** [airline-fuel-ms-api](https://github.com/sandhoshsivanM/airline-fuel-ms-api) — ASP.NET Core 10, EF Core, JWT auth
